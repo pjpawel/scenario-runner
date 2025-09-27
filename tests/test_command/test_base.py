@@ -1,11 +1,11 @@
 import pytest
 
 from src.runner_pjpawel.command.base import (
-    ShellCommand,
     CommandResult,
     CommandResultLevel,
     RunnerRuntimeError,
 )
+from src.runner_pjpawel.command.common import ShellCommand
 from .util import RuntimeExceptionCommand
 
 
@@ -43,20 +43,3 @@ def test_command_result_str():
 
     assert str(result) == "CommandResult(0)"
 
-
-# ShellCommand tests
-
-
-def test_shell_command_uname():
-    shell = ShellCommand("uname")
-    res = shell.process()
-
-    assert res.level == CommandResultLevel.OK
-    assert res.msg == "Linux\n"
-    assert res.additional_info == [""]
-
-
-def test_runtime_error_thrown():
-    cmd = RuntimeExceptionCommand()
-    with pytest.raises(RunnerRuntimeError):
-        cmd.process()

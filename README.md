@@ -18,18 +18,24 @@ runner = Runner()
 ```
 2. Add commands. Use prepared `Command` classes in `runner.commands` module or classes that extends `runnner.command.BaseCommand`
 ```python
-from runner_pjpawel.command import ShellCommand
+from runner_pjpawel.command.common import ShellCommand
+shell = ShellCommand("uname -a")
+runner.add_command(shell)
 ```
 3. Invoke `run` or `run_sync` method.
+```python
+runner.run_sync()
+```
 
 ### Build your commands
 
 You can build you own command. To do so, create class that extend class `BaseCommand`.
-You have to 
+You have to override `_do_work` method.
 
 
-### Full example
+### Full examples
 
+1. Simplest example
 ```python
 from runner_pjpawel import Runner
 from runner_pjpawel.command import ShellCommand
