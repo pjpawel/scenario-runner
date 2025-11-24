@@ -1,7 +1,7 @@
 import pytest
 
-from src.runner_pjpawel import Runner
-from src.runner_pjpawel.command.common import ShellCommand
+from runner_pjpawel import Runner
+from runner_pjpawel.command.common import ShellCommand
 
 
 def test_runner_sync():

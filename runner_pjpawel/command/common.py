@@ -1,5 +1,6 @@
 import logging
 import subprocess
+import shlex
 import threading
 from typing import Callable
 
@@ -13,12 +14,14 @@ class ShellCommand(BaseCommand):
         self.cmd = cmd
 
     def _do_work(self) -> CommandResult | None:
+        args = shlex.split(self.cmd)
         process = subprocess.Popen(
-            self.cmd,
+            args,
             cwd=self.cwd,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             text=True,
+            shell=True
         )
         stdout, stderr = process.communicate()
         level = (
@@ -32,7 +35,6 @@ class ShellCommand(BaseCommand):
 
 class GroupCommand(BaseCommand):
     """
-    DEVELOPMENT PENDING
     GroupCommand treats all commands as one.
     So depends on set strategy, it will retry, omit all process or throw error if one of command fails.
     It is possible to define reset callback that must have arguments BaseCommand (processed that failed) and CommandResult (result) that returns None or BaseCommand to be executed
@@ -42,7 +44,12 @@ class GroupCommand(BaseCommand):
     reset_callback: Callable[[BaseCommand, CommandResult], None | BaseCommand] | None
     iteration: int = 0
 
-    def __init__(self, commands=None, reset_callback=None, **kwargs):
+    def __init__(self, commands: list[BaseCommand] | None = None, reset_callback: Callable[[BaseCommand, CommandResult], None | BaseCommand] | None  = None, **kwargs):
+        """
+        :param commands: List of commands that extends BaseCommand
+        :param reset_callback: Reset callback will be called if an RunnerRuntimeError is raised
+        :param kwargs: BaseCommand arguments
+        """
         super().__init__(**kwargs)
         self.commands = [] if commands is None else commands
         self.reset_callback = reset_callback
@@ -54,7 +61,7 @@ class GroupCommand(BaseCommand):
         self.commands = commands
 
     def get_number_of_works(self) -> int:
-        return sum(command.number_of_works for command in self.commands)
+        return sum(command.get_number_of_works() for command in self.commands)
 
     def _do_work(self) -> CommandResult | None:
         self._log(logging.DEBUG, f"Starting group command with {self.get_number_of_works()} commands")
@@ -63,6 +70,7 @@ class GroupCommand(BaseCommand):
             self._log(logging.INFO, f"Starting iteration {i}")
             while i < len(self.commands):
                 self.commands[i].process()
+                i += 1
         except RunnerRuntimeError as rre:
             if self.reset_callback is not None:
                 command = self.reset_callback(self.commands[i], rre.result)
@@ -80,7 +88,6 @@ class GroupCommand(BaseCommand):
 
 class ParallelCommand(GroupCommand):
     """
-    DEVELOPMENT PENDING
     Creates two threads and run them parallelly
     """
 
@@ -105,7 +112,7 @@ class ParallelCommand(GroupCommand):
 
 class CyclicCommand(BaseCommand):
     """
-    DEVELOPMENT PENDING
+    !DEVELOPMENT PENDING!
     Handles jobs that should be run more than once
     """
 
@@ -122,6 +129,9 @@ class CyclicCommand(BaseCommand):
 
 
 class ThreadCommand(BaseCommand):
+    """
+    !DEVELOPMENT PENDING!
+    """
     cmd: Callable
     args: list = []
     timeout: float | None

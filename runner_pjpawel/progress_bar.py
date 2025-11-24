@@ -76,6 +76,9 @@ class ProgressBar:
     def complete(self):
         """Set the progress bar to maximum value"""
         self.current_value = self.max_value
+        # print()
+        # clear_screen()
+        self.display_line()
 
     def display(self, prefix="Progress", suffix="Complete"):
         """

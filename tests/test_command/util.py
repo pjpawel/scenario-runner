@@ -1,7 +1,7 @@
 import logging
 import sys
 
-from src.runner_pjpawel.command.base import (
+from runner_pjpawel.command.base import (
     BaseCommand,
     CommandResult,
     RunnerRuntimeError,

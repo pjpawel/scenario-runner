@@ -1,11 +1,11 @@
 import pytest
 
-from src.runner_pjpawel.command.base import (
+from runner_pjpawel.command.base import (
     CommandResult,
     CommandResultLevel,
     RunnerRuntimeError,
 )
-from src.runner_pjpawel.command.common import ShellCommand
+from runner_pjpawel.command.common import ShellCommand
 from .util import RuntimeExceptionCommand
 
 

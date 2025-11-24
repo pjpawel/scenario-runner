@@ -66,7 +66,7 @@ class Runner:
     async def _run_progress_bar(self, num_works: int):
         progress_bar = ProgressBar(max_value=num_works)
         progress_bar.reset()
-        while Counter.get_count() <= num_works:
+        while Counter.get_count() < num_works:
             progress_bar.display()
             await asyncio.sleep(self.progress_sleep)
         progress_bar.complete()

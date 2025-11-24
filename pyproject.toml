@@ -23,3 +23,13 @@ Issues = "https://github.com/pjpawel/runner/issues"
 [build-system]
 requires = ["hatchling >= 1.26"]
 build-backend = "hatchling.build"
+
+[tool.setuptools.packages.find]
+where = ["."]
+
+[dependency-groups]
+dev = [
+    "hatchling>=1.27.0",
+    "pytest>=8.4.2",
+    "pytest-asyncio>=1.2.0",
+]

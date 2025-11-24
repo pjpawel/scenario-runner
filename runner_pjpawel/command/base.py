@@ -100,11 +100,14 @@ class BaseCommand:
         except RunnerRuntimeError as ree:
             timer.add_checkpoint("RuntimeException thrown")
             timer.stop()
-            self._log(logging.ERROR, f"Runner stoped due to error {ree}")
+            self._log(logging.ERROR, f"Runner stopped due to error {ree}")
             raise ree
         except Exception as e:
+            msg = "Unexcepted exception caught"
+            self._log(logging.ERROR, msg)
+            self._log(logging.ERROR, str(e))
             result = CommandResult(
-                CommandResultLevel.ERROR, "Unexcepted exception caught", [e]
+                CommandResultLevel.ERROR, msg, [e]
             )
         match result.level:
             case CommandResultLevel.OK:

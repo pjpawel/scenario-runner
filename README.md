@@ -27,10 +27,24 @@ runner.add_command(shell)
 runner.run_sync()
 ```
 
-### Build your commands
+### Existing commands
+ - **ShellCommand** - executes shell command with subprocess.Popen
+ - **GroupCommand** - treats all commands as one, allow to execute reset callback before retry
+ - **ParallelCommand** - run commands in separate threads in parallel
 
+### Commands to be implemented
+ - **CyclicCommand** - Handles job than should be run more than once
+ - **ThreadCommand** - Run callable in separate thread
+
+### Build new commands
 You can build you own command. To do so, create class that extend class `BaseCommand`.
 You have to override `_do_work` method.
+```python
+class YourCommand(BaseCommand):
+    def _do_work(self) -> CommandResult | None:
+        ...
+```
+
 
 
 ### Full examples

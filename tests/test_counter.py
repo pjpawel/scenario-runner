@@ -3,8 +3,8 @@ from random import randint
 
 import pytest
 
-from src.runner_pjpawel import Counter
-from src.runner_pjpawel.counter import Timer, CallStopAfterStopException
+from runner_pjpawel import Counter
+from runner_pjpawel.counter import Timer, CallStopAfterStopException
 
 
 def test_counter_increment():
